@@ -21,6 +21,7 @@ case "${LINUX}" in
     PKG_URL="https://github.com/S922X-J/linux/archive/${PKG_VERSION}.tar.gz"
     PKG_SOURCE_NAME="linux-${LINUX}-${PKG_VERSION}.tar.gz"
     PKG_PATCH_DIRS=""
+    PKG_SKIP_PATCHES="yes"
     ;;
   amlogic)
     PKG_VERSION="292ac9b693fa0ccb541abb54c60a8507507ce364" # 7.4-rc6
@@ -91,6 +92,12 @@ fi
 for pkg in $(get_pkg_variable initramfs PKG_DEPENDS_TARGET); do
   ! listcontains "${PKG_DEPENDS_TARGET}" "${pkg}" && PKG_DEPENDS_TARGET+=" ${pkg}" || true
 done
+
+post_unpack() {
+  if [ "${PKG_SKIP_PATCHES}" = "yes" ]; then
+    post_patch
+  fi
+}
 
 post_patch() {
   # linux was already built and its build dir autoremoved - prepare it again for kernel packages
