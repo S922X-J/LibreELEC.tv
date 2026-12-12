@@ -52,7 +52,7 @@ fi
 # update u-boot scripts
 if [ -f $BOOT_ROOT/uEnv.ini ]; then
   echo "Updating u-boot scripts"
-  for scriptfile in $SYSTEM_ROOT/usr/share/bootloader/*_autoscript* $SYSTEM_ROOT/usr/share/bootloader/*.scr; do
+  for scriptfile in $SYSTEM_ROOT/usr/share/bootloader/*_autoscript* $SYSTEM_ROOT/usr/share/bootloader/*.scr $SYSTEM_ROOT/usr/share/bootloader/cfgload; do
     script=$(basename $scriptfile)
     if [ -f $SYSTEM_ROOT/usr/share/bootloader/$script ]; then
       cp -p $SYSTEM_ROOT/usr/share/bootloader/$script $BOOT_ROOT/

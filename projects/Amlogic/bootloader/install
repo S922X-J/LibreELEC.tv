@@ -9,8 +9,8 @@ mkdir -p "${DESTDIR}"
 FIPDIR="$(get_build_dir amlogic-boot-fip)"
 
 case "${UBOOT_SYSTEM}" in
-  box|"")
-    # no-op, use vendor bootloader
+  box|ugoos-am6b-plus|"")
+    # no-op, use vendor stock eMMC bootloader
     ;;
   *)
     mkdir "${DESTDIR}/tmp"
@@ -24,7 +24,7 @@ rm -rf "${INSTALL}"/usr/share/bootloader/boot.ini
 rm -rf "${INSTALL}"/usr/share/bootloader/u-boot*
 
 # Install u-boot
-if [ "${UBOOT_SYSTEM}" != "box" ]; then
+if [ "${UBOOT_SYSTEM}" != "box" ] && [ "${UBOOT_SYSTEM}" != "ugoos-am6b-plus" ]; then
   if [ -f "${DESTDIR}/u-boot.bin.sd.bin.signed" ]; then
     UBOOT="u-boot.bin.sd.bin.signed"
   elif [ -f "${DESTDIR}/u-boot.bin.sd.bin" ]; then

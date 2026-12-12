@@ -6,6 +6,9 @@ DSTDIR="$RELEASE_DIR/3rdparty/bootloader"
 
 mkdir -p "$DSTDIR"
   cp -a "$SRCDIR"/*.scr "$SRCDIR"/*script "$DSTDIR"
+  if [ -f "$SRCDIR/cfgload" ]; then
+    cp -a "$SRCDIR/cfgload" "$DSTDIR"
+  fi
 
   if find_file_path "bootloader/${UBOOT_SYSTEM}.ini"; then
     cp -av "${FOUND_PATH}" "$DSTDIR/boot.ini"

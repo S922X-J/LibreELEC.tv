@@ -83,6 +83,22 @@ case "${UBOOT_SYSTEM}" in
     mkimage_bootini
     mkimage_dtb
     ;;
+  ugoos-am6b-plus)
+    # Boot directly from stock eMMC U-Boot 2015.01 via non-persistent cfgload
+    # + uEnv.ini without overwriting MBR or mutating eMMC U-Boot env.
+    mkimage_uEnv
+    if [ -f "${RELEASE_DIR}/3rdparty/bootloader/cfgload" ]; then
+      echo "image: copying cfgload"
+      mcopy -s -o "${RELEASE_DIR}/3rdparty/bootloader/cfgload" ::
+    fi
+    if [ -f "${RELEASE_DIR}/3rdparty/bootloader/s905_autoscript" ]; then
+      mcopy -s -o "${RELEASE_DIR}/3rdparty/bootloader/s905_autoscript" ::
+    fi
+    if [ -f "${RELEASE_DIR}/3rdparty/bootloader/boot.scr" ]; then
+      mcopy -s -o "${RELEASE_DIR}/3rdparty/bootloader/boot.scr" ::
+    fi
+    mkimage_dtb
+    ;;
   odroid-n2|odroid-c4)
     mkimage_uboot
     mkimage_extlinux_fdtdir

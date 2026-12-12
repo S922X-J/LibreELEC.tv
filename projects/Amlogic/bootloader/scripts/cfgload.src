@@ -1,0 +1,10 @@
+setenv env_addr 0x1040000
+setenv kaddr 0x08080000
+setenv fdtaddr 0x10000000
+setenv addmac 'if printenv mac; then setenv bootargs ${bootargs} mac=${mac}; elif printenv eth_mac; then setenv bootargs ${bootargs} mac=${eth_mac}; fi'
+setenv boot_le 'if fatload ${devtype} ${devnum} ${kaddr} KERNEL; then fatload ${devtype} ${devnum} ${env_addr} uEnv.ini && env import -t ${env_addr} ${filesize} && run addmac; fatload ${devtype} ${devnum} ${fdtaddr} ${dtb_name} && bootm ${kaddr} - ${fdtaddr}; fi'
+setenv devtype mmc
+setenv devnum 0
+run boot_le
+setenv devtype usb
+for devnum in 0 1 2 3; do run boot_le; done

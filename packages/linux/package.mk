@@ -15,6 +15,13 @@ PKG_STAMP="${KERNEL_TARGET} ${KERNEL_MAKE_EXTRACMD}"
 PKG_PATCH_DIRS="${LINUX}"
 
 case "${LINUX}" in
+  amlogic-s922xj)
+    PKG_VERSION="${AM6B_LINUX_REF:-am6b-v7.2.11}"
+    PKG_SHA256=""
+    PKG_URL="https://github.com/S922X-J/linux/archive/${PKG_VERSION}.tar.gz"
+    PKG_SOURCE_NAME="linux-${LINUX}-${PKG_VERSION}.tar.gz"
+    PKG_PATCH_DIRS=""
+    ;;
   amlogic)
     PKG_VERSION="292ac9b693fa0ccb541abb54c60a8507507ce364" # 7.4-rc6
     PKG_SHA256="4b2e091fcdad03f9dacd75578aa4d9ba848c0d31cff4e8c1e805eca9398408bd"

@@ -9,7 +9,11 @@
     UBOOT_FIRMWARE="amlogic-boot-fip u-boot-script"
 
   # Kernel to use
-    LINUX="amlogic"
+    if [ "${UBOOT_SYSTEM}" = "ugoos-am6b-plus" ]; then
+      LINUX="amlogic-s922xj"
+    else
+      LINUX="amlogic"
+    fi
 
   # Kernel target
     KERNEL_TARGET="uImage.lzo"
